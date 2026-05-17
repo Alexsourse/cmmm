@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMM — Системный результат</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap');
+        @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&display=swap');
+
+        :root {
+            --bg-base: #09090b; /* Zinc 950 */
+            --bg-surface: #18181b; /* Zinc 900 */
+            --bg-elevated: #27272a; /* Zinc 800 */
+            --border-subtle: #3f3f46; /* Zinc 700 */
+            --border-strong: #52525b; /* Zinc 600 */
+            
+            --text-heading: #ffffff;
+            --text-body: #a1a1aa; /* Zinc 400 */
+            --text-muted: #71717a; /* Zinc 500 */
+            
+            /* Single subtle accent - deeply desaturated teal/slate */
+            --accent: #5e7b8c; /* Saturation < 30% */
+            --accent-light: #7a9fac;
+
+            --font-display: 'Cabinet Grotesk', sans-serif;
+            --font-body: 'Geist', sans-serif;
+            
+            --spacing-unit: 1rem;
+            --section-padding: clamp(4rem, 10vw, 8rem);
+            
+            --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-standard: all 0.6s var(--ease-spring);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
+            color: var(--text-body);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, .display-text {
+            font-family: var(--font-display);
+            color: var(--text-heading);
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: clamp(3rem, 8vw, 7rem); }
+        h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+        
+        p { font-size: clamp(1rem, 1.2vw, 1.125rem); }
+        
+        .text-accent { color: var(--accent); }
+        .text-white { color: var(--text-heading); }
+
+        /* Layout Utilities */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 5vw;
+        }
+
+        .grid-asym-1 {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .grid-asym-2 {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .grid-offset {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        /* Components */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background-color: var(--text-heading);
+            color: var(--bg-base);
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-standard);
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            background-color: var(--accent-light);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-heading);
+            box-shadow: inset 0 0 0 1px var(--border-strong);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-surface);
+            transform: translateY(-4px);
+        }
+
+        .card {
+            background: var(--bg-surface);
+            padding: 2.5rem;
+            box-shadow: inset 0 0 0 1px var(--border-subtle);
+            transition: var(--transition-standard);
+        }
+
+        .card:hover {
+            box-shadow: inset 0 0 0 1px var(--accent);
+            background: var(--bg-elevated);
+        }
+
+        .img-wrap {
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-surface);
+        }
+
+        .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+            transition: var(--transition-standard);
+        }
+
+        .img-wrap:hover img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.05);
+        }
+
+        /* Nav */
+        nav {
+            padding: 2rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        /* 1. Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 5vw;
+            padding-top: 15vh;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-layout {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+
+        .hero-content {
+            grid-column: 1 / 8;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            word-spacing: 0.2em;
+        }
+
+        .hero-desc {
+            max-width: 500px;
+            font-size: 1.25rem;
+        }
+
+        .hero-facts {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .fact-item .num {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--text-heading);
+            font-weight: 800;
+            display: block;
+        }
+
+        .fact-item .label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-visual {
+            grid-column: 8 / -1;
+            height: 70vh;
+            min-height: 500px;
+        }
+
+        /* 2. Pain Points */
+        .pain-points {
+            padding: var(--section-padding) 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .pain-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 4fr 8fr;
+            gap: 4rem;
+        }
+
+        .pain-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .pain-list .card:nth-child(2) {
+            transform: translateY(2rem);
+        }
+        .pain-list .card:nth-child(3) {
+            transform: translateY(-1rem);
+        }
+
+        .pain-card-icon {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* 3. Services */
+        .services {
+            padding: var(--section-padding) 0;
+        }
+
+        .services-layout {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        .services-header {
+            grid-column: 1 / 5;
+            position: sticky;
+            top: 20vh;
+            height: fit-content;
+        }
+
+        .services-list {
+            grid-column: 6 / -1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-row {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            transition: var(--transition-standard);
+        }
+
+        .service-row:hover {
+            padding-left: 2rem;
+            border-color: var(--text-heading);
+        }
+
+        .service-row h3 {
+            font-size: 2rem;
+        }
+
+        /* 4. Advantages */
+        .advantages {
+            padding: var(--section-padding) 0;
+            background: var(--bg-surface);
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+        }
+
+        .adv-header {
+            grid-column: 1 / -1;
+            margin-bottom: 4rem;
+        }
+
+        .adv-item {
+            box-shadow: inset 0 0 0 1px var(--border-strong);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 250px;
+        }
+
+        /* Asymmetric grid instead of 3 equal columns */
+        .adv-item:nth-child(1) { grid-column: 1 / 6; }
+        .adv-item:nth-child(2) { grid-column: 6 / 13; }
+        .adv-item:nth-child(3) { grid-column: 1 / 8; }
+        .adv-item:nth-child(4) { grid-column: 8 / 13; }
+
+        /* 5. Cases */
+        .cases {
+            padding: var(--section-padding) 0;
+        }
+        
+        .case-block {
+            margin-bottom: 8rem;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .case-block:nth-child(even) .case-content {
+            grid-column: 8 / -1;
+            grid-row: 1;
+        }
+        .case-block:nth-child(even) .case-visual {
+            grid-column: 1 / 7;
+            grid-row: 1;
+        }
+
+        .case-visual {
+            grid-column: 7 / -1;
+            height: 60vh;
+        }
+
+        .case-content {
+            grid-column: 1 / 6;
+        }
+
+        .case-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            box-shadow: inset 0 0 0 1px var(--border-subtle);
+            padding: 1.5rem;
+            flex: 1;
+        }
+        
+        .stat-box strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--text-heading);
+        }
+
+        /* 6. Process */
+        .process {
+            padding: var(--section-padding) 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .process-steps {
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-row {
+            display: grid;
+            grid-template-columns: 1fr 3fr 4fr;
+            gap: 2rem;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--border-strong);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* 7. Pricing */
+        .pricing {
+            padding: var(--section-padding) 0;
+            background: var(--bg-surface);
+        }
+
+        .pricing-grid {
+            display: grid;
+            /* NO 3 equal columns -> Asymmetric 2 columns */
+            grid-template-columns: 1fr 1.5fr; 
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .price-card {
+            box-shadow: inset 0 0 0 1px var(--border-subtle);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .price-card.pro {
+            background: var(--bg-base);
+            box-shadow: inset 0 0 0 1px var(--border-strong);
+        }
+
+        .price-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 2rem 0 3rem;
+            flex-grow: 1;
+        }
+
+        .price-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 1.1rem;
+        }
+
+        /* 8. FAQ */
+        .faq {
+            padding: var(--section-padding) 0;
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 4fr 8fr;
+            gap: 4rem;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: var(--text-heading);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 500;
+            padding: 2rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-content {
+            padding-bottom: 2rem;
+            color: var(--text-body);
+            display: none; /* simple static representation */
+        }
+        
+        /* simulate open state for first item */
+        .accordion-item.is-open .accordion-content {
+            display: block;
+        }
+        .accordion-item.is-open .accordion-header::after {
+            content: "−";
+        }
+        .accordion-header::after {
+            content: "+";
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* 9. Final CTA */
+        .cta-final {
+            padding: var(--section-padding) 0;
+            background: var(--bg-base);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1rem 0;
+            color: var(--text-heading);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            transition: var(--transition-standard);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--text-heading);
+        }
+
+        footer {
+            padding: 2rem 5vw;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1024px) {
+            .grid-asym-1, .grid-asym-2, .pain-grid, .faq-layout, .cta-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content, .hero-visual {
+                grid-column: 1 / -1;
+            }
+            .hero-visual {
+                height: 50vh;
+            }
+            .services-header {
+                grid-column: 1 / -1;
+                position: relative;
+                top: 0;
+                margin-bottom: 2rem;
+            }
+            .services-list {
+                grid-column: 1 / -1;
+            }
+            .adv-item:nth-child(n) {
+                grid-column: 1 / -1;
+            }
+            .case-block {
+                grid-template-columns: 1fr;
+            }
+            .case-block:nth-child(n) .case-content,
+            .case-block:nth-child(n) .case-visual {
+                grid-column: 1 / -1;
+            }
+            .step-row {
+                grid-template-columns: auto 1fr;
+            }
+            .step-row p {
+                grid-column: 1 / -1;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-facts {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .pain-list, .service-row {
+                grid-template-columns: 1fr;
+            }
+            .pain-list .card:nth-child(n) {
+                transform: none;
+            }
+            .case-stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">System</a>
+        <a href="#contact" class="btn btn-outline" style="padding: 0.5rem 1.5rem; font-size: 0.875rem;">Заявка</a>
+    </nav>
+
+    <!-- 1. Первый экран -->
+    <section class="hero">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <h1>Генерируем результаты, а не посты.</h1>
+                <p class="hero-desc">Лендинг для SMM должен продавать не ведение соцсетей, а рост продаж, узнаваемость и системный контент без хаоса.</p>
+                <div>
+                    <a href="#contact" class="btn">Запустить процесс</a>
+                </div>
+                
+                <div class="hero-facts">
+                    <div class="fact-item">
+                        <span class="num">35+</span>
+                        <span class="label">Проектов в портфолио</span>
+                    </div>
+                    <div class="fact-item">
+                        <span class="num">2.4x</span>
+                        <span class="label">Средний рост заявок</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual img-wrap">
+                <img src="https://picsum.photos/seed/smmarch/800/1000" alt="SMM Strategy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Боль клиента -->
+    <section class="pain-points">
+        <div class="container grid-offset">
+            <div class="pain-grid">
+                <div>
+                    <h2>Знакомая ситуация?</h2>
+                    <p style="margin-top: 1rem;">Большинство брендов теряют деньги на бессистемном контенте.</p>
+                </div>
+                
+                <div class="pain-list">
+                    <div class="card">
+                        <div class="pain-card-icon">01</div>
+                        <h3>Посты есть, результата нет</h3>
+                        <p>Рекламный бюджет тратится, визуал красивый, но аудитория не конвертируется в клиентов.</p>
+                    </div>
+                    <div class="card">
+                        <div class="pain-card-icon">02</div>
+                        <h3>Контент выходит хаотично</h3>
+                        <p>Нет стратегии. Посты публикуются ради постов, когда появляется свободное время.</p>
+                    </div>
+                    <div class="card">
+                        <div class="pain-card-icon">03</div>
+                        <h3>Соцсети не продают</h3>
+                        <p>Аудитория не понимает ценность продукта, нет выстроенной воронки продаж внутри аккаунта.</p>
+                    </div>
+                    <div class="card" style="box-shadow: none; background: transparent; display: flex; align-items: center; padding: 0;">
+                        <h3 class="text-accent" style="font-size: 2rem;">Мы знаем, как это исправить.</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Что вы делаете -->
+    <section class="services">
+        <div class="container services-layout">
+            <div class="services-header">
+                <h2>Система, которая приносит лиды</h2>
+            </div>
+            
+            <div class="services-list">
+                <div class="service-row">
+                    <h3>Комплексная стратегия</h3>
+                    <p>Анализируем аудиторию и конкурентов. Оцифровываем цели. Строим пошаговый план достижения KPI, а не просто рисуем мудборд.</p>
+                </div>
+                <div class="service-row">
+                    <h3>Визуальная упаковка</h3>
+                    <p>Создаем дизайн, который транслирует доверие, энергию и уверенность. Ваш бренд будет выглядеть современно и профессионально.</p>
+                </div>
+                <div class="service-row">
+                    <h3>Контент-маркетинг</h3>
+                    <p>Пишем тексты и снимаем Reels, которые попадают в боли клиента и закрывают возражения до этапа продажи.</p>
+                </div>
+                <div class="service-row">
+                    <h3>Аналитика и фокус</h3>
+                    <p>Ежемесячные отчеты. Мы смотрим на рост охватов, вовлеченности и, главное, количества целевых заявок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Преимущества -->
+    <section class="advantages">
+        <div class="container">
+            <div class="adv-grid">
+                <div class="adv-header">
+                    <h2>Почему работа с нами — это инвестиция</h2>
+                </div>
+                
+                <div class="adv-item">
+                    <h3 class="text-white">Работа по стратегии</h3>
+                    <p style="margin-top: 1rem;">Никакого хаотичного постинга. Каждая единица контента имеет четкую цель в общей воронке продаж.</p>
+                </div>
+                <div class="adv-item" style="background: var(--bg-base);">
+                    <h3 class="text-white">Фокус на продажах</h3>
+                    <p style="margin-top: 1rem;">Мы ценим красивую ленту, но оцениваем результат по количеству квалифицированных лидов.</p>
+                </div>
+                <div class="adv-item" style="background: var(--bg-base);">
+                    <h3 class="text-white">Прозрачность</h3>
+                    <p style="margin-top: 1rem;">Понятная система согласований и регулярная отчетность на понятном для бизнеса языке.</p>
+                </div>
+                <div class="adv-item">
+                    <h3 class="text-white">Digital-экосистема</h3>
+                    <p style="margin-top: 1rem;">Связываем ваши соцсети с общим маркетингом компании для синергии результата.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Кейсы и цифры -->
+    <section class="cases" id="cases">
+        <div class="container">
+            <h2 style="margin-bottom: 4rem;">Доказательства</h2>
+            
+            <div class="case-block">
+                <div class="case-content">
+                    <span class="text-body" style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem;">Fashion Retail</span>
+                    <h3 style="margin: 1rem 0;">Рост заявок из Instagram в 3 раза за 4 месяца</h3>
+                    <p>Задача: перестроить визуальную концепцию и внедрить системный постинг для бренда премиальной одежды. Результат — смещение фокуса с охватов на прямые продажи через директ.</p>
+                    
+                    <div class="case-stats">
+                        <div class="stat-box">
+                            <strong>+310%</strong>
+                            <span>Рост заявок</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>1.5x</strong>
+                            <span>Рост LTV</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual img-wrap">
+                    <img src="https://picsum.photos/seed/case1fashion/800/800" alt="Case Study 1">
+                </div>
+            </div>
+
+            <div class="case-block">
+                <div class="case-content">
+                    <span class="text-body" style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem;">B2B Tech</span>
+                    <h3 style="margin: 1rem 0;">Формирование HR-бренда и комьюнити</h3>
+                    <p>С нуля запустили Telegram-канал для IT-компании. Выстроили доверительную коммуникацию, показав внутреннюю кухню и экспертизу команды.</p>
+                    
+                    <div class="case-stats">
+                        <div class="stat-box">
+                            <strong>12k</strong>
+                            <span>Активных подписчиков</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>8%</strong>
+                            <span>Удержание аудитории (ER)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-visual img-wrap">
+                    <img src="https://picsum.photos/seed/case2tech/800/800" alt="Case Study 2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Как вы работаете -->
+    <section class="process">
+        <div class="container">
+            <h2>Прозрачный процесс работы</h2>
+            
+            <div class="process-steps">
+                <div class="step-row">
+                    <div class="step-num">01</div>
+                    <h3>Бриф и глубокий анализ</h3>
+                    <p>Изучаем ваш продукт, целевую аудиторию и конкурентную среду. Формируем понимание точки А.</p>
+                </div>
+                <div class="step-row">
+                    <div class="step-num">02</div>
+                    <h3>Разработка стратегии</h3>
+                    <p>Прописываем позиционирование, рубрикатор, tone of voice и визуальную концепцию.</p>
+                </div>
+                <div class="step-row">
+                    <div class="step-num">03</div>
+                    <h3>Контент и дизайн</h3>
+                    <p>Создаем текстовый и визуальный контент на месяц вперед. Утверждаем с вами каждый элемент.</p>
+                </div>
+                <div class="step-row">
+                    <div class="step-num">04</div>
+                    <h3>Запуск и аналитика</h3>
+                    <p>Публикуем материалы, управляем комьюнити, отслеживаем метрики и корректируем курс.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Тарифы или пакеты -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Форматы сотрудничества</h2>
+            
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Growth</h3>
+                    <p>Базовое системное ведение для стабильного присутствия.</p>
+                    
+                    <ul class="price-features">
+                        <li>Разработка SMM-стратегии</li>
+                        <li>15 постов / мес</li>
+                        <li>Базовый дизайн-шаблон</li>
+                        <li>Ежемесячный отчет</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-outline">Оставить заявку</a>
+                </div>
+                
+                <div class="price-card pro">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <h3>Pro System</h3>
+                        <span class="text-accent" style="font-family: var(--font-display); font-weight: 700;">Популярный</span>
+                    </div>
+                    <p>Комплексная работа на результат с фокусом на продажи и генерацию лидов.</p>
+                    
+                    <ul class="price-features">
+                        <li>Глубокая маркетинговая стратегия</li>
+                        <li>Индивидуальный premium визуал</li>
+                        <li>Производство Reels/Shorts (до 10/мес)</li>
+                        <li>Ежедневный комьюнити-менеджмент</li>
+                        <li>Интеграция с рекламными кампаниями</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn">Запросить расчет</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="faq">
+        <div class="container faq-layout">
+            <div>
+                <h2>Частые вопросы</h2>
+            </div>
+            
+            <div>
+                <div class="accordion-item is-open">
+                    <button class="accordion-header">Через сколько будут первые результаты?</button>
+                    <div class="accordion-content">
+                        Визуальные изменения вы увидите с первого месяца. Рост целевых метрик (заявки, ER) обычно становится системным к концу второго-третьего месяца работы по новой стратегии.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Нужен ли свой контент?</button>
+                    <div class="accordion-content">
+                        Желательно, но не обязательно. Мы можем организовать выездные съемки, использовать стоковые материалы премиум-качества или создавать графический контент с нуля.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">С какими нишами работаете?</button>
+                    <div class="accordion-content">
+                        Наш основной фокус — B2B секторы, IT, недвижимость и премиальный e-commerce. Мы не беремся за проекты, где не можем гарантировать результат.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Финальный CTA -->
+    <section class="cta-final" id="contact">
+        <div class="container cta-grid">
+            <div>
+                <h2 style="font-size: clamp(3rem, 6vw, 5rem);">Готовы масштабировать результат?</h2>
+                <p style="margin-top: 1.5rem; font-size: 1.25rem;">Оставьте заявку, и мы подготовим аудит ваших текущих соцсетей.</p>
+            </div>
+            
+            <div class="card" style="padding: 3rem;">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Номер телефона" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Ссылка на проект (опционально)">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 2rem;">Обсудить проект</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="font-size: 1rem;">System SMM</div>
+        <div class="text-body">© 2024. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Simple accordion logic for demonstration
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('is-open');
+                
+                // Close all
+                document.querySelectorAll('.accordion-item').forEach(acc => {
+                    acc.classList.remove('is-open');
+                });
+                
+                // Toggle clicked
+                if (!isOpen) {
+                    item.classList.add('is-open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
